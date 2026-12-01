@@ -54,10 +54,10 @@ function board(x,y){const c=D[x+'|'+y],h='<div class="ch">'+XL[x]+' · '+y+'</di
  let r=c.top.map((t,i)=>'<div class="ans"><span class="num">'+(i+1)+'</span><span class="nm">'+esc(t[0])+'</span><span class="pts">'+t[1]+'</span></div>').join('');
  let you=c.acs?'<div class="you hit">AC Superheroes · '+c.acs+'</div>':'<div class="you miss"><span class="x">✕</span> AC Superheroes · not on the board</div>';
  return '<div class="cell">'+h+'<div class="qq">“'+esc(c.q)+'”</div>'+r+you+'</div>';}
-const FREE=3,KEY='fl_acs_seen';if(/[?&]reset/.test(location.search))localStorage.removeItem(KEY);
+const DEMO=/[?&]demo/.test(location.search),FREE=DEMO?1e9:3,KEY='fl_acs_seen';if(/[?&]reset/.test(location.search))localStorage.removeItem(KEY);
 function seen(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
 function left(){return Math.max(0,FREE-seen().length)}
-function showLeft(){const n=left();document.getElementById('left').textContent=n?n+' free search'+(n>1?'es':'')+' left':'Free searches used. Sign up for the rest.'}
+function showLeft(){if(DEMO){document.getElementById('left').textContent='';return}const n=left();document.getElementById('left').textContent=n?n+' free search'+(n>1?'es':'')+' left':'Free searches used. Sign up for the rest.'}
 function gateHTML(x,y){return '<div class="cell gate"><div class="ch">'+XL[x]+' · '+y+'</div><h3>Want the rest of your board?</h3><p>We\'ll run all 110 service and town searches from your website, plus a no-obligation quote to bump you up.</p><form action="https://formspree.io/f/xrpqzzon" method="POST"><input type="email" name="email" placeholder="Your email" required><input type="hidden" name="business" value="AC Superheroes"><input type="hidden" name="website" value="acsuperheroestx.com"><input type="hidden" name="code" value="acs"><input type="hidden" name="source" value="feud-gate"><input type="hidden" name="asked_for" value="'+esc(XL[x]+' in '+y)+'"><input type="hidden" name="_subject" value="Feud sign-up: AC Superheroes"><button class="go" type="submit">Sign me up</button></form><div class="priv">We use this address only to reply to you.</div></div>'}
 function sel(id){return [...document.querySelectorAll('#'+id+' .chip.on')].map(e=>e.dataset.k)}
 function draw(first){const x=sel('xs')[0],y=sel('ys')[0],b=document.getElementById('boards'),k=x+'|'+y,sn=seen();
