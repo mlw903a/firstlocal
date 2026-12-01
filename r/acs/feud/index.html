@@ -23,13 +23,20 @@ h1{font-size:26px;margin:8px 0 4px;color:#ffd23f;text-shadow:0 2px 0 #b8860b}
 .none{text-align:center;padding:26px 0;opacity:.8;font-size:16px}
 .key{font-size:12px;opacity:.75;line-height:1.5;margin-top:10px}
 .cta{background:#ffd23f;color:#0f1640;border-radius:14px;padding:16px;text-align:center;font-weight:700;margin-top:18px}
+.go{display:block;width:100%;margin:16px 0 4px;padding:14px;border:0;border-radius:14px;background:#ffd23f;color:#0f1640;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #b8860b}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b8860b}
+.go.ready{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 4px 0 #b8860b,0 0 0 6px rgba(255,210,63,.35)}}
+.ans,.you{opacity:0;transform:rotateX(90deg);transition:opacity .35s,transform .35s}
+.show .ans,.show .you{opacity:1;transform:none}
 </style></head><body><div class="wrap">
 <div class="brand">1stLOCAL · FOR AC SUPERHEROES</div>
 <h1>Survey says…</h1>
-<div class="sub">We asked ChatGPT, Gemini and Perplexity what Lakeway-area homeowners ask. Pick up to 3 services and 3 towns.</div>
-<div class="lab">Your services</div><div class="chips" id="xs"><span class="chip on" data-k="best">Best AC company</span><span class="chip" data-k="repair">AC repair</span><span class="chip" data-k="replace">AC replacement</span><span class="chip" data-k="install">New system install</span><span class="chip on" data-k="yacht">Yacht AC</span><span class="chip" data-k="iaq">Air quality</span></div>
+<div class="sub">We asked ChatGPT, Gemini and Perplexity what Lakeway-area homeowners ask. Pick one service and one town, then hit Survey says.</div>
+<div class="lab">Your services</div><div class="chips" id="xs"><span class="chip on" data-k="best">Best AC company</span><span class="chip" data-k="repair">AC repair</span><span class="chip" data-k="replace">AC replacement</span><span class="chip" data-k="install">New system install</span><span class="chip" data-k="yacht">Yacht AC</span><span class="chip" data-k="iaq">Air quality</span></div>
 <div class="lab">Your towns</div><div class="chips" id="ys"><span class="chip on" data-k="Lakeway">Lakeway</span><span class="chip" data-k="Bee Cave">Bee Cave</span><span class="chip" data-k="Steiner Ranch">Steiner Ranch</span><span class="chip" data-k="Lake Travis">Lake Travis</span></div>
-<div id="boards"><div class="cell"><div class="ch">Best AC company · Lakeway</div><div class="qq">“Who is the best air conditioning and heating company in Lakeway, Texas?”</div><div class="ans"><span class="num">1</span><span class="nm">Lakeway Air Conditioning &amp; Heating</span><span class="pts">3</span></div><div class="ans"><span class="num">2</span><span class="nm">Liberty Mechanical</span><span class="pts">1</span></div><div class="ans"><span class="num">3</span><span class="nm">Aero Designed Systems</span><span class="pts">1</span></div><div class="ans"><span class="num">4</span><span class="nm">HVAC Cowboys &amp; LOA AC &amp; Heating</span><span class="pts">1</span></div><div class="ans"><span class="num">5</span><span class="nm">Gold Eagle Services &amp; Kassa Kool</span><span class="pts">1</span></div><div class="you miss"><span class="x">✕</span> AC Superheroes · not on the board</div></div><div class="cell"><div class="ch">Yacht AC · Lakeway</div><div class="qq">“Who is the best yacht and boat air conditioning company in Lakeway, Texas?”</div><div class="ans"><span class="num">1</span><span class="nm">AC Superheroes</span><span class="pts">3</span></div><div class="ans"><span class="num">2</span><span class="nm">NXTLVL Marine’s Lakeway shop</span><span class="pts">1</span></div><div class="ans"><span class="num">3</span><span class="nm">Fivestar Marine</span><span class="pts">1</span></div><div class="ans"><span class="num">4</span><span class="nm">Lakeway A/C &amp; Heating</span><span class="pts">1</span></div><div class="ans"><span class="num">5</span><span class="nm">Lake Travis AC</span><span class="pts">1</span></div><div class="you hit">AC Superheroes · 3</div></div></div>
+<button class="go" id="go">Survey says!</button>
+<div id="boards"><div class="cell"><div class="ch">Best AC company · Lakeway</div><div class="qq">“Who is the best air conditioning and heating company in Lakeway, Texas?”</div><div class="ans"><span class="num">1</span><span class="nm">Lakeway Air Conditioning &amp; Heating</span><span class="pts">3</span></div><div class="ans"><span class="num">2</span><span class="nm">Liberty Mechanical</span><span class="pts">1</span></div><div class="ans"><span class="num">3</span><span class="nm">Aero Designed Systems</span><span class="pts">1</span></div><div class="ans"><span class="num">4</span><span class="nm">HVAC Cowboys &amp; LOA AC &amp; Heating</span><span class="pts">1</span></div><div class="ans"><span class="num">5</span><span class="nm">Gold Eagle Services &amp; Kassa Kool</span><span class="pts">1</span></div><div class="you miss"><span class="x">✕</span> AC Superheroes · not on the board</div></div></div>
 <div class="key">Points = how many of 3 AI answers recommended that company (ChatGPT, Gemini, Perplexity). Asked Dec 1, 2026, with location set to the town. AI answers change over time.</div>
 <div class="cta">Every ✕ is a spot we can work on. 5 bumps, one price.</div>
 <div class="key">Prepared by 1stLocal, a project of MT77 LLC that supports the Kids and Planet Foundation.</div>
@@ -42,7 +49,10 @@ function board(x,y){const c=D[x+'|'+y],h='<div class="ch">'+XL[x]+' · '+y+'</di
  let you=c.acs?'<div class="you hit">AC Superheroes · '+c.acs+'</div>':'<div class="you miss"><span class="x">✕</span> AC Superheroes · not on the board</div>';
  return '<div class="cell">'+h+'<div class="qq">“'+esc(c.q)+'”</div>'+r+you+'</div>';}
 function sel(id){return [...document.querySelectorAll('#'+id+' .chip.on')].map(e=>e.dataset.k)}
-function draw(){let o='';for(const y of sel('ys'))for(const x of sel('xs'))o+=board(x,y);document.getElementById('boards').innerHTML=o||'<div class="none">Pick a service and a town</div>';}
-for(const id of ['xs','ys'])document.getElementById(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
- if(!c.classList.contains('on')&&sel(id).length>=3)return;c.classList.toggle('on');draw();});
+function draw(){const x=sel('xs')[0],y=sel('ys')[0],b=document.getElementById('boards');
+ b.innerHTML=board(x,y);document.getElementById('go').classList.remove('ready');
+ const items=[...b.querySelectorAll('.ans,.you')];items.forEach((el,i)=>setTimeout(()=>el.parentNode&&el.style&&(el.style.opacity=1,el.style.transform='none'),250+i*300));}
+for(const id of ['xs','ys'])document.getElementById(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('on'))return;
+ document.querySelectorAll('#'+id+' .chip').forEach(k=>k.classList.remove('on'));c.classList.add('on');document.getElementById('go').classList.add('ready');});
+document.getElementById('go').addEventListener('click',draw);
 draw();</script><script data-goatcounter="https://firstlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
