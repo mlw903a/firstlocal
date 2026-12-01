@@ -29,16 +29,20 @@ h1{font-size:38px;line-height:1.05;margin:8px 0 4px;color:#ffd23f;text-shadow:0 
 @keyframes pulse{50%{box-shadow:0 4px 0 #b8860b,0 0 0 6px rgba(255,210,63,.35)}}
 .js .ans,.js .you{opacity:0;transform:rotateX(90deg);transition:opacity .35s,transform .35s}
 .show .ans,.show .you{opacity:1;transform:none}
+.left{text-align:center;font-size:13px;color:#ffd23f;font-weight:700;margin-bottom:4px}
+.gate{text-align:center}.gate h3{color:#ffd23f;margin:4px 0 6px;font-size:20px}.gate p{font-size:14px;opacity:.9;margin:6px 0 12px}
+.gate input[type=email]{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:2px solid #9fb2ff;font-size:16px;margin-bottom:10px}
+.gate .priv{font-size:11.5px;opacity:.7;margin-top:8px}
 </style></head><body><div class="wrap">
 <div class="brand">1stLOCAL · AI SURVEY FOR</div>
 <h1>AC Superheroes</h1>
-<div class="sub">Every service and town below comes straight from <b>your own website</b>, acsuperheroestx.com. We asked ChatGPT, Gemini and Perplexity who the best is. Pick one of each, then hit Survey says!</div>
+<div class="sub">Every service and town below comes straight from <b>your own website</b>, acsuperheroestx.com. We asked ChatGPT, Gemini and Perplexity who the best is. Pick one of each, then hit Survey says! Your first 3 searches are free.</div>
 <div class="lab">Services listed on your website</div><div class="chips" id="xs"><span class="chip on" data-k="best">Best AC company</span><span class="chip" data-k="repair">AC repair</span><span class="chip" data-k="replace">AC replacement</span><span class="chip" data-k="install">New system install</span><span class="chip" data-k="yacht">Yacht AC</span><span class="chip" data-k="iaq">Air quality</span><span class="chip" data-k="heat">Heating &amp; furnace</span><span class="chip" data-k="hp">Heat pump</span><span class="chip" data-k="maint">AC maintenance</span><span class="chip" data-k="thermo">Smart thermostat</span></div>
 <div class="lab">Towns listed on your website</div><div class="chips" id="ys"><span class="chip on" data-k="Lakeway">Lakeway</span><span class="chip" data-k="Bee Cave">Bee Cave</span><span class="chip" data-k="Steiner Ranch">Steiner Ranch</span><span class="chip" data-k="Lake Travis">Lake Travis</span><span class="chip" data-k="West Austin">West Austin</span><span class="chip" data-k="Four Points">Four Points</span><span class="chip" data-k="Hudson Bend">Hudson Bend</span><span class="chip" data-k="West Lake Hills">West Lake Hills</span><span class="chip" data-k="Cedar Park">Cedar Park</span><span class="chip" data-k="Round Rock">Round Rock</span><span class="chip" data-k="Pflugerville">Pflugerville</span></div>
-<button class="go" id="go">Survey says!</button>
+<button class="go" id="go">Survey says!</button><div class="left" id="left">3 free searches left</div>
 <div id="boards"><div class="cell"><div class="ch">Best AC company · Lakeway</div><div class="qq">“Who is the best air conditioning and heating company in Lakeway, Texas?”</div><div class="ans"><span class="num">1</span><span class="nm">Lakeway Air Conditioning &amp; Heating</span><span class="pts">3</span></div><div class="ans"><span class="num">2</span><span class="nm">Liberty Mechanical</span><span class="pts">1</span></div><div class="ans"><span class="num">3</span><span class="nm">Aero Designed Systems</span><span class="pts">1</span></div><div class="ans"><span class="num">4</span><span class="nm">HVAC Cowboys &amp; LOA AC &amp; Heating</span><span class="pts">1</span></div><div class="ans"><span class="num">5</span><span class="nm">Gold Eagle Services &amp; Kassa Kool</span><span class="pts">1</span></div><div class="you miss"><span class="x">✕</span> AC Superheroes · not on the board</div></div></div>
 <div class="key">Points = how many of 3 AI answers recommended that company (ChatGPT, Gemini, Perplexity). Asked Dec 1, 2026, with location set to the town. AI answers change over time.</div>
-<div class="cta">Every ✕ is a spot we can work on. 5 bumps, one price.</div>
+<div class="cta">Every ✕ is a spot we can work on. Sign up for all 110 of your searches, plus a no-obligation quote to bump you up.</div>
 <div class="key">Prepared by 1stLocal, a project of MT77 LLC that supports the Kids and Planet Foundation.</div>
 </div><script>
 document.documentElement.classList.add("js");
@@ -50,11 +54,17 @@ function board(x,y){const c=D[x+'|'+y],h='<div class="ch">'+XL[x]+' · '+y+'</di
  let r=c.top.map((t,i)=>'<div class="ans"><span class="num">'+(i+1)+'</span><span class="nm">'+esc(t[0])+'</span><span class="pts">'+t[1]+'</span></div>').join('');
  let you=c.acs?'<div class="you hit">AC Superheroes · '+c.acs+'</div>':'<div class="you miss"><span class="x">✕</span> AC Superheroes · not on the board</div>';
  return '<div class="cell">'+h+'<div class="qq">“'+esc(c.q)+'”</div>'+r+you+'</div>';}
+const FREE=3,KEY='fl_acs_seen';if(/[?&]reset/.test(location.search))localStorage.removeItem(KEY);
+function seen(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function left(){return Math.max(0,FREE-seen().length)}
+function showLeft(){const n=left();document.getElementById('left').textContent=n?n+' free search'+(n>1?'es':'')+' left':'Free searches used. Sign up for the rest.'}
+function gateHTML(x,y){return '<div class="cell gate"><div class="ch">'+XL[x]+' · '+y+'</div><h3>Want the rest of your board?</h3><p>We\'ll run all 110 service and town searches from your website, plus a no-obligation quote to bump you up.</p><form action="https://formspree.io/f/xrpqzzon" method="POST"><input type="email" name="email" placeholder="Your email" required><input type="hidden" name="business" value="AC Superheroes"><input type="hidden" name="website" value="acsuperheroestx.com"><input type="hidden" name="code" value="acs"><input type="hidden" name="source" value="feud-gate"><input type="hidden" name="asked_for" value="'+esc(XL[x]+' in '+y)+'"><input type="hidden" name="_subject" value="Feud sign-up: AC Superheroes"><button class="go" type="submit">Sign me up</button></form><div class="priv">We use this address only to reply to you.</div></div>'}
 function sel(id){return [...document.querySelectorAll('#'+id+' .chip.on')].map(e=>e.dataset.k)}
-function draw(){const x=sel('xs')[0],y=sel('ys')[0],b=document.getElementById('boards');
- b.innerHTML=board(x,y);document.getElementById('go').classList.remove('ready');
+function draw(first){const x=sel('xs')[0],y=sel('ys')[0],b=document.getElementById('boards'),k=x+'|'+y,sn=seen();
+ if(!first&&!sn.includes(k)){if(sn.length>=FREE){b.innerHTML=gateHTML(x,y);document.getElementById('go').classList.remove('ready');return}sn.push(k);localStorage.setItem(KEY,JSON.stringify(sn))}
+ showLeft();b.innerHTML=board(x,y);document.getElementById('go').classList.remove('ready');
  const items=[...b.querySelectorAll('.ans,.you')];items.forEach((el,i)=>setTimeout(()=>el.parentNode&&el.style&&(el.style.opacity=1,el.style.transform='none'),250+i*300));}
 for(const id of ['xs','ys'])document.getElementById(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('on'))return;
  document.querySelectorAll('#'+id+' .chip').forEach(k=>k.classList.remove('on'));c.classList.add('on');document.getElementById('go').classList.add('ready');});
-document.getElementById('go').addEventListener('click',draw);
-draw();</script><script data-goatcounter="https://firstlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+document.getElementById('go').addEventListener('click',()=>draw(false));
+draw(true);</script><script data-goatcounter="https://firstlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
