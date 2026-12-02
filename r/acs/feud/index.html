@@ -23,7 +23,7 @@ h1{font-size:38px;line-height:1.05;margin:8px 0 4px;color:#ffd23f;text-shadow:0 
 .hit{background:#103a1f;border:2px solid #3bd16f}
 .none{text-align:center;padding:26px 0;opacity:.8;font-size:16px}
 .key{font-size:12px;opacity:.75;line-height:1.5;margin-top:10px}
-.cta{background:#ffd23f;color:#0f1640;border-radius:14px;padding:16px;text-align:center;font-weight:700;margin-top:18px}
+.cta{display:block;width:100%;box-sizing:border-box;border:0;cursor:pointer;font-size:16px;font-family:inherit;line-height:1.35;background:#ffd23f;color:#0f1640;border-radius:14px;padding:16px;text-align:center;font-weight:700;margin-top:18px}
 .go{display:block;width:100%;box-sizing:border-box;margin:16px 0 4px;padding:14px;border:0;border-radius:14px;background:#ffd23f;color:#0f1640;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #b8860b}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 #b8860b}
 .go.ready{animation:pulse 1s infinite}
@@ -43,7 +43,7 @@ h1{font-size:38px;line-height:1.05;margin:8px 0 4px;color:#ffd23f;text-shadow:0 
 <button class="go" id="go">Survey says!</button><div class="left" id="left"></div>
 <div id="boards"><div class="cell"><div class="ch">Best AC company · Lakeway</div><div class="qq">“Who is the best air conditioning and heating company in Lakeway, Texas?”</div><div class="ans"><span class="num">1</span><span class="nm">Lakeway Air Conditioning &amp; Heating</span><span class="pts">3</span></div><div class="ans"><span class="num">2</span><span class="nm">Liberty Mechanical</span><span class="pts">1</span></div><div class="ans"><span class="num">3</span><span class="nm">Aero Designed Systems</span><span class="pts">1</span></div><div class="ans"><span class="num">4</span><span class="nm">HVAC Cowboys &amp; LOA AC &amp; Heating</span><span class="pts">1</span></div><div class="ans"><span class="num">5</span><span class="nm">Gold Eagle Services &amp; Kassa Kool</span><span class="pts">1</span></div><div class="you miss"><span class="x">✕</span> AC Superheroes · not on the board</div></div></div>
 <div class="key">Points = how many of 3 AI answers recommended that company (ChatGPT, Gemini, Perplexity). Asked Dec 1, 2026, with location set to the town. AI answers change over time.</div>
-<div class="cta">Every ✕ is a spot we can work on. Sign up for all 110 of your searches, plus a no-obligation quote to bump you up.</div>
+<button class="cta" id="all" type="button">Every ✕ is a spot we can work on. Sign up for all 110 of your searches, plus a no-obligation quote to bump you up.</button>
 <div class="key">Prepared by 1stLocal, a project of MT77 LLC that supports the Kids and Planet Foundation.</div>
 </div><script>
 document.documentElement.classList.add("js");
@@ -58,6 +58,7 @@ function board(x,y){const c=D[x+'|'+y],h='<div class="ch">'+XL[x]+' · '+y+'</di
 function hasX(x){return Object.keys(D).some(k=>k.startsWith(x+'|'))}function hasY(y){return Object.keys(D).some(k=>k.endsWith('|'+y))}
 document.querySelectorAll('#xs .chip').forEach(c=>{if(!hasX(c.dataset.k))c.classList.add('dim')});document.querySelectorAll('#ys .chip').forEach(c=>{if(!hasY(c.dataset.k))c.classList.add('dim')});
 function gateHTML(x,y){return '<div class="cell gate"><div class="ch">'+XL[x]+' · '+y+'</div><h3>Light up this board</h3><p>We haven\'t asked AI this one yet. Leave your email and we\'ll run it for you, plus a no-obligation quote to bump you up.</p><form action="https://formspree.io/f/xrpqzzon" method="POST"><input type="email" name="email" placeholder="Your email" required><input type="hidden" name="business" value="AC Superheroes"><input type="hidden" name="website" value="acsuperheroestx.com"><input type="hidden" name="code" value="acs"><input type="hidden" name="source" value="feud-lightup"><input type="hidden" name="asked_for" value="'+esc(XL[x]+' in '+y)+'"><input type="hidden" name="_subject" value="Feud light-up request: AC Superheroes"><button class="go" type="submit">Light it up</button></form><div class="priv">We use this address only to reply to you.</div></div>'}
+function allHTML(){return '<div class="cell gate"><div class="ch">All 110 searches</div><h3>Light up your whole board</h3><p>We\'ll run every service and town from your website, plus a no-obligation quote to bump you up.</p><form action="https://formspree.io/f/xrpqzzon" method="POST"><input type="email" name="email" placeholder="Your email" required><input type="hidden" name="business" value="AC Superheroes"><input type="hidden" name="website" value="acsuperheroestx.com"><input type="hidden" name="code" value="acs"><input type="hidden" name="source" value="feud-all110"><input type="hidden" name="asked_for" value="All 110 searches"><input type="hidden" name="_subject" value="Feud sign-up (all 110): AC Superheroes"><button class="go" type="submit">Sign me up</button></form><div class="priv">We use this address only to reply to you.</div></div>'}
 function sel(id){return [...document.querySelectorAll('#'+id+' .chip.on')].map(e=>e.dataset.k)}
 function draw(first){const x=sel('xs')[0],y=sel('ys')[0],b=document.getElementById('boards'),k=x+'|'+y;
  if(!D[k]){b.innerHTML=gateHTML(x,y);document.getElementById('go').classList.remove('ready');return}
@@ -66,4 +67,5 @@ function draw(first){const x=sel('xs')[0],y=sel('ys')[0],b=document.getElementBy
 for(const id of ['xs','ys'])document.getElementById(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('on'))return;
  document.querySelectorAll('#'+id+' .chip').forEach(k=>k.classList.remove('on'));c.classList.add('on');document.getElementById('go').classList.add('ready');});
 document.getElementById('go').addEventListener('click',()=>draw(false));
+document.getElementById('all').addEventListener('click',()=>{const b=document.getElementById('boards');b.innerHTML=allHTML();b.scrollIntoView({behavior:'smooth',block:'center'})});
 draw(true);</script><script data-goatcounter="https://firstlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
